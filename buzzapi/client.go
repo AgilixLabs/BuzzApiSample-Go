@@ -119,8 +119,8 @@ func newError(format string, a ...any) *Error { return &Error{Message: fmt.Sprin
 // deprecated (response code "ApiDeprecated", or "unauthorized_client" from the OAuth
 // token endpoint).
 //
-// Deprecated commands, the api.agilixbuzz.com endpoint and password (Login3) sessions
-// for integration work keep working for existing users and domains, but are refused
+// Deprecated commands and the api.agilixbuzz.com endpoint keep working for existing
+// users and domains, but are refused
 // for new ones. Never retry: the request is refused until the code is changed.
 //
 // It unwraps to an *Error, so existing errors.As(err, &buzzErr) handlers still catch it.
