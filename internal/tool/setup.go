@@ -142,15 +142,16 @@ func getOrCreateAccount(server, adminToken string) string {
 		domains := listDomains(server, adminToken)
 		if len(domains) > 0 {
 			fmt.Print(" done\n\n")
-			for i, d := range domains {
-				fmt.Printf("  %2d. %-30s (id: %s)\n", i+1, d[1], d[0])
+			// Ask for the domain id itself, not a position in this list: domain ids are numbers
+			// too, so "pick a number or type an id" cannot tell the two apart.
+			width := 0
+			for _, d := range domains {
+				width = max(width, len(d[0]))
 			}
-			choice := PromptRequired("\nEnter domain number or type the domainid directly", "", "")
-			if n, err := strconv.Atoi(choice); err == nil && n >= 1 && n <= len(domains) {
-				targetDomain = domains[n-1][0]
-			} else {
-				targetDomain = choice
+			for _, d := range domains {
+				fmt.Printf("  %*s  %s\n", width, d[0], d[1])
 			}
+			targetDomain = PromptRequired("\nDomain id for the new account (from the list above)", "", "")
 		} else {
 			// An empty list is normal when the admin holds no ReadDomain right anywhere,
 			// or when the domain simply has no child domains.  Not an error -- just ask.
